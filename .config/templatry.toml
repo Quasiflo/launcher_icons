@@ -1,4 +1,4 @@
 [source]
 github = "Quasiflo/configs"
-ref = "v0.4.1"
+ref = "v0.5.0"
 enable_labels = ["dart", "github", "license", "toml", "yaml"]
