@@ -497,50 +497,50 @@ url_api = "https://api.github.com/repos/kucherenko/jscpd/releases/assets/8969202
 provenance = "github-attestations"
 
 [[tools."github:mongodb/kingfisher"]]
-version = "2.23.0"
+version = "2.24.0"
 backend = "github:mongodb/kingfisher"
-specifiers = ["v2.23.0"]
+specifiers = ["v2.24.0"]
 
 [tools."github:mongodb/kingfisher"."platforms.linux-arm64"]
-checksum = "sha256:815e053917057bcb0a6726f85b5285dfad8fc5e8efab44365aea042242b79eeb"
-url = "https://github.com/mongodb/kingfisher/releases/download/v2.23.0/kingfisher-linux-arm64.tgz"
-url_api = "https://api.github.com/repos/mongodb/kingfisher/releases/assets/897138989"
+checksum = "sha256:28ad96c6efdc857bf7de51ac8a9fa21e72479266e1db974b41754e9be96293c4"
+url = "https://github.com/mongodb/kingfisher/releases/download/v2.24.0/kingfisher-linux-arm64.tgz"
+url_api = "https://api.github.com/repos/mongodb/kingfisher/releases/assets/918617693"
 provenance = "github-attestations"
 
 [tools."github:mongodb/kingfisher"."platforms.linux-arm64-musl"]
-checksum = "sha256:815e053917057bcb0a6726f85b5285dfad8fc5e8efab44365aea042242b79eeb"
-url = "https://github.com/mongodb/kingfisher/releases/download/v2.23.0/kingfisher-linux-arm64.tgz"
-url_api = "https://api.github.com/repos/mongodb/kingfisher/releases/assets/897138989"
+checksum = "sha256:28ad96c6efdc857bf7de51ac8a9fa21e72479266e1db974b41754e9be96293c4"
+url = "https://github.com/mongodb/kingfisher/releases/download/v2.24.0/kingfisher-linux-arm64.tgz"
+url_api = "https://api.github.com/repos/mongodb/kingfisher/releases/assets/918617693"
 provenance = "github-attestations"
 
 [tools."github:mongodb/kingfisher"."platforms.linux-x64"]
-checksum = "sha256:88cdd642b62d5a324b05bbdf0f66826c59a8eb2e6054bf5b6c3fa5da32652e0e"
-url = "https://github.com/mongodb/kingfisher/releases/download/v2.23.0/kingfisher-linux-x64.tgz"
-url_api = "https://api.github.com/repos/mongodb/kingfisher/releases/assets/897138304"
+checksum = "sha256:225fa5060bbfcea64856a4a0958e1e661d43f746a14f3db68a6a6aa12be9ddf9"
+url = "https://github.com/mongodb/kingfisher/releases/download/v2.24.0/kingfisher-linux-x64.tgz"
+url_api = "https://api.github.com/repos/mongodb/kingfisher/releases/assets/918617414"
 provenance = "github-attestations"
 
 [tools."github:mongodb/kingfisher"."platforms.linux-x64-musl"]
-checksum = "sha256:88cdd642b62d5a324b05bbdf0f66826c59a8eb2e6054bf5b6c3fa5da32652e0e"
-url = "https://github.com/mongodb/kingfisher/releases/download/v2.23.0/kingfisher-linux-x64.tgz"
-url_api = "https://api.github.com/repos/mongodb/kingfisher/releases/assets/897138304"
+checksum = "sha256:225fa5060bbfcea64856a4a0958e1e661d43f746a14f3db68a6a6aa12be9ddf9"
+url = "https://github.com/mongodb/kingfisher/releases/download/v2.24.0/kingfisher-linux-x64.tgz"
+url_api = "https://api.github.com/repos/mongodb/kingfisher/releases/assets/918617414"
 provenance = "github-attestations"
 
 [tools."github:mongodb/kingfisher"."platforms.macos-arm64"]
-checksum = "sha256:e44a5d617feec2230042ec3feedd4565875a6f6110b81c601377d2ab150befbc"
-url = "https://github.com/mongodb/kingfisher/releases/download/v2.23.0/kingfisher-darwin-arm64.tgz"
-url_api = "https://api.github.com/repos/mongodb/kingfisher/releases/assets/897139499"
+checksum = "sha256:933c83f35c8d25787dbb6ea80a2012b1d94d1ae5077bbab00e103a9ed080a319"
+url = "https://github.com/mongodb/kingfisher/releases/download/v2.24.0/kingfisher-darwin-arm64.tgz"
+url_api = "https://api.github.com/repos/mongodb/kingfisher/releases/assets/918618075"
 provenance = "github-attestations"
 
 [tools."github:mongodb/kingfisher"."platforms.macos-x64"]
-checksum = "sha256:6cf5b249f9c003032fc98a7e678bacfbd1589b1ad03c4ae017ea4814088aa451"
-url = "https://github.com/mongodb/kingfisher/releases/download/v2.23.0/kingfisher-darwin-x64.tgz"
-url_api = "https://api.github.com/repos/mongodb/kingfisher/releases/assets/897139309"
+checksum = "sha256:87337f03b80b49f73f178c13a0b2ae3db13c43d11827092e2b847ad46ae01ee8"
+url = "https://github.com/mongodb/kingfisher/releases/download/v2.24.0/kingfisher-darwin-x64.tgz"
+url_api = "https://api.github.com/repos/mongodb/kingfisher/releases/assets/918617940"
 provenance = "github-attestations"
 
 [tools."github:mongodb/kingfisher"."platforms.windows-x64"]
-checksum = "sha256:10035db3558653701487f4ef76eb5dd1dbe93a7d1ea29c14b8ae05960a502de6"
-url = "https://github.com/mongodb/kingfisher/releases/download/v2.23.0/kingfisher-windows-x64.zip"
-url_api = "https://api.github.com/repos/mongodb/kingfisher/releases/assets/897137984"
+checksum = "sha256:f0a06abd4d238e6740a484276eaa347990942d5b9ccc6846e1be399104546d68"
+url = "https://github.com/mongodb/kingfisher/releases/download/v2.24.0/kingfisher-windows-x64.zip"
+url_api = "https://api.github.com/repos/mongodb/kingfisher/releases/assets/918617150"
 provenance = "github-attestations"
 
 [[tools."github:zizmorcore/zizmor"]]
