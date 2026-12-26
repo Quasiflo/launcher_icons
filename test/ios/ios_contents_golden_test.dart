@@ -85,7 +85,7 @@ void main() {
   });
 
   group('createSingleSizeImageList goldens', () {
-    test('emits exactly one universal 1024 entry', () {
+    test('emits exactly one universal 1024 entry without scale', () {
       final list = ios.createSingleSizeImageList('Icon-App');
 
       expect(list, hasLength(1));
@@ -95,7 +95,6 @@ void main() {
           'size': '1024x1024',
           'idiom': 'universal',
           'filename': 'Icon-App-1024x1024@1x.png',
-          'scale': '1x',
           'platform': 'ios',
         }),
       );
@@ -115,13 +114,13 @@ void main() {
       );
     });
 
-    test('ContentsImageObject omits null platform and appearances', () {
+    test('ContentsImageObject omits null scale, platform and appearances', () {
       final withoutOptionals = ios.ContentsImageObject(
         size: '1024x1024',
         idiom: 'ios-marketing',
         filename: 'Icon-App-1024x1024@1x.png',
-        scale: '1x',
       ).toJson();
+      expect(withoutOptionals.containsKey('scale'), isFalse);
       expect(withoutOptionals.containsKey('platform'), isFalse);
       expect(withoutOptionals.containsKey('appearances'), isFalse);
 
