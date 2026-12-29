@@ -598,10 +598,10 @@ Future<void> addLiquidGlassIconToProject(
     return;
   }
   final wholeFile = await iOSConfigFile.readAsString();
-  final changedFile = addLiquidGlassIconReference(wholeFile, iconName);
+  final changedFile = addLiquidGlassIconReference(wholeFile, iconName, onWarning: (final message) => printStatus(message, logger));
   if (changedFile == wholeFile) {
     printStatus(
-      'Liquid glass .icon reference already exists in project.pbxproj',
+      'No changes to Liquid Glass references in project.pbxproj',
       logger,
     );
     return;
@@ -613,10 +613,70 @@ Future<void> addLiquidGlassIconToProject(
   );
 }
 
-/// Adds the liquid glass `.icon` file references for [iconName] to the given [pbxprojContent] and returns the modified content. If the reference already exists, the original content is returned unchanged.
-String addLiquidGlassIconReference(final String pbxprojContent, final String iconName) {
+// Xcode orders objects by ID. Follow the target's buildPhases IDs instead
+// of assuming the first Resources object belongs to the app.
+({int start, int end})? _appResources(final List<String> lines) {
+  final resources = <String, ({int start, int end})>{};
+  final targets = <Set<String>>[];
+  final apps = <Set<String>>[];
+  final idPattern = RegExp(r'^\s*([A-Fa-f0-9]{24})\b');
+  for (var i = 1; i < lines.length; i++) {
+    final type = lines[i].trim();
+    if (type != 'isa = PBXNativeTarget;' && type != 'isa = PBXResourcesBuildPhase;') {
+      continue;
+    }
+    final id = idPattern.firstMatch(lines[i - 1])?.group(1);
+    final end = lines.indexWhere((final line) => line.trim() == '};', i);
+    if (id == null || end == -1) {
+      continue;
+    }
+    final body = lines.sublist(i + 1, end);
+    if (type == 'isa = PBXResourcesBuildPhase;') {
+      final files = body.indexWhere((final line) => line.trim() == 'files = (');
+      final close = body.indexWhere((final line) => line.trim() == ');', files + 1);
+      if (files >= 0 && close > files) {
+        resources[id] = (start: i + files + 2, end: i + close + 1);
+      }
+    } else {
+      final phases = body.indexWhere((final line) => line.trim() == 'buildPhases = (');
+      final ids = <String>{};
+      if (phases >= 0) {
+        for (final line in body.skip(phases + 1).takeWhile((final line) => line.trim() != ');')) {
+          final phaseId = idPattern.firstMatch(line)?.group(1);
+          if (phaseId != null) {
+            ids.add(phaseId);
+          }
+        }
+      }
+      if (body.any((final line) => RegExp(r'^\s*name = "?Runner"?;').hasMatch(line))) {
+        targets.add(ids);
+      }
+      if (body.any((final line) => line.contains('productType = "com.apple.product-type.application";'))) {
+        apps.add(ids);
+      }
+    }
+    i = end;
+  }
+  final candidates = targets.isEmpty ? apps : targets;
+  if (candidates.isEmpty && !lines.any((final line) => line.contains('isa = PBXNativeTarget;'))) {
+    return resources.length == 1 ? resources.values.single : null;
+  }
+  if (candidates.length != 1) {
+    return null;
+  }
+  final matches = resources.keys.where(candidates.single.contains);
+  return matches.length == 1 ? resources[matches.single] : null;
+}
+
+/// Adds the `.icon` to the app and repairs misplaced generated build files.
+String addLiquidGlassIconReference(final String pbxprojContent, final String iconName, {final void Function(String)? onWarning}) {
   final lines = const LineSplitter().convert(pbxprojContent);
   final iconPath = '$iconName.icon';
+  final resources = _appResources(lines);
+  if (resources == null) {
+    onWarning?.call('Warning: could not identify the app Resources build phase. Check $iconPath target membership in Xcode.');
+    return pbxprojContent;
+  }
 
   // Check if .icon reference already exists. Match the exact reference forms
   // this function writes (`/* <name>.icon */` comments and `path = <name>.icon;`)
@@ -625,6 +685,16 @@ String addLiquidGlassIconReference(final String pbxprojContent, final String ico
   final pathToken = 'path = $iconPath;';
   final alreadyExists = lines.any((final line) => line.contains(fileToken) || line.contains(pathToken));
   if (alreadyExists) {
+    // Only relocate our deterministic build file. Leave manually configured
+    // memberships and any additional targets alone.
+    final generatedId = _generateUniqueId('buildRef$iconName', '');
+    final entry = '$generatedId /* $iconPath in Resources */,';
+    final current = lines.indexWhere((final line) => line.trim() == entry);
+    if (current >= 0 && !lines.sublist(resources.start, resources.end).any((final line) => line.contains('/* $iconPath in Resources */'))) {
+      final line = lines.removeAt(current);
+      lines.insert(current < resources.start ? resources.start - 1 : resources.start, line);
+      return '${lines.join('\n')}\n';
+    }
     return pbxprojContent;
   }
 
@@ -635,7 +705,6 @@ String addLiquidGlassIconReference(final String pbxprojContent, final String ico
   // Find insertion points
   int? fileRefInsertIndex;
   int? buildFileInsertIndex;
-  int? resourcesBuildphaseInsertIndex;
   int? resourcesPBXGroupInsertIndex;
   for (var i = 0; i < lines.length; i++) {
     final line = lines[i];
@@ -662,15 +731,6 @@ String addLiquidGlassIconReference(final String pbxprojContent, final String ico
       }
     }
 
-    // Find Resources section
-    if (line.contains('/* Begin PBXResourcesBuildPhase section */') && resourcesBuildphaseInsertIndex == null) {
-      for (var j = i + 1; j < lines.length; j++) {
-        if (lines[j].trim().contains('files = (')) {
-          resourcesBuildphaseInsertIndex = j + 1;
-          break;
-        }
-      }
-    }
     if (line.contains('/* Begin PBXGroup section */') && resourcesPBXGroupInsertIndex == null) {
       for (var j = i + 1; j < lines.length; j++) {
         if (lines[j].trim().contains('/* Runner */ = {')) {
@@ -686,40 +746,20 @@ String addLiquidGlassIconReference(final String pbxprojContent, final String ico
     }
   }
 
-  // Add PBXFileReference entry
-  if (fileRefInsertIndex != null) {
-    lines.insert(
-      fileRefInsertIndex,
-      '\t\t$fileRefId /* $iconPath */ = {isa = PBXFileReference; '
-      'lastKnownFileType = folder.iconcomposer.icon; path = $iconPath; '
-      'sourceTree = "<group>"; };',
-    );
-  }
-
-  // Add PBXBuildFile entry
-  if (buildFileInsertIndex != null) {
-    final adjustedIndex = buildFileInsertIndex + (fileRefInsertIndex != null && buildFileInsertIndex > fileRefInsertIndex ? 1 : 0);
-    lines.insert(
-      adjustedIndex,
-      '\t\t$buildFileId /* $iconPath in Resources */ = '
-      '{isa = PBXBuildFile; fileRef = $fileRefId /* $iconPath */; };',
-    );
-  }
-
-  // Add to Resources section
-  if (resourcesBuildphaseInsertIndex != null) {
-    final adjustedIndex = resourcesBuildphaseInsertIndex + (fileRefInsertIndex != null && resourcesBuildphaseInsertIndex > fileRefInsertIndex ? 1 : 0) + (buildFileInsertIndex != null && resourcesBuildphaseInsertIndex > buildFileInsertIndex ? 1 : 0);
-    lines.insert(
-      adjustedIndex,
-      '\t\t\t\t$buildFileId /* $iconPath in Resources */,',
-    );
-  }
-  if (resourcesPBXGroupInsertIndex != null) {
-    final adjustedIndex = resourcesPBXGroupInsertIndex + (fileRefInsertIndex != null && resourcesPBXGroupInsertIndex > fileRefInsertIndex ? 1 : 0) + (buildFileInsertIndex != null && resourcesPBXGroupInsertIndex > buildFileInsertIndex ? 1 : 0) + (resourcesBuildphaseInsertIndex != null && resourcesPBXGroupInsertIndex > resourcesBuildphaseInsertIndex ? 1 : 0);
-    lines.insert(
-      adjustedIndex,
-      '\t\t\t\t$fileRefId /* $iconPath */,',
-    );
+  // Apply edits from the bottom up so all indices refer to the original file.
+  final edits = <int, String>{
+    if (fileRefInsertIndex != null)
+      fileRefInsertIndex: '\t\t$fileRefId /* $iconPath */ = {isa = PBXFileReference; '
+          'lastKnownFileType = folder.iconcomposer.icon; path = $iconPath; '
+          'sourceTree = "<group>"; };',
+    if (buildFileInsertIndex != null)
+      buildFileInsertIndex: '\t\t$buildFileId /* $iconPath in Resources */ = '
+          '{isa = PBXBuildFile; fileRef = $fileRefId /* $iconPath */; };',
+    resources.start: '\t\t\t\t$buildFileId /* $iconPath in Resources */,',
+    if (resourcesPBXGroupInsertIndex != null) resourcesPBXGroupInsertIndex: '\t\t\t\t$fileRefId /* $iconPath */,',
+  };
+  for (final index in edits.keys.toList()..sort((final a, final b) => b.compareTo(a))) {
+    lines.insert(index, edits[index]!);
   }
 
   return '${lines.join('\n')}\n';

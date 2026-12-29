@@ -224,8 +224,6 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				733344C61CEBAEB84EE95F23 /* AppIcon-production.icon in Resources */,
-				4514C7524F455A6CB416FA0D /* AppIcon-development.icon in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -233,6 +231,8 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				733344C61CEBAEB84EE95F23 /* AppIcon-production.icon in Resources */,
+				4514C7524F455A6CB416FA0D /* AppIcon-development.icon in Resources */,
 				97C147011CF9000F007C117D /* LaunchScreen.storyboard in Resources */,
 				3B3967161E833CAA004F5970 /* AppFrameworkInfo.plist in Resources */,
 				97C146FE1CF9000F007C117D /* Assets.xcassets in Resources */,

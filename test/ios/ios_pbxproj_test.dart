@@ -63,6 +63,53 @@ String _buildFileId(final String content) => _buildFileRegExp.firstMatch(content
 // Unit tests for the liquid glass project.pbxproj manipulation
 void main() {
   group('addLiquidGlassIconReference', () {
+    const targets = '''
+		331C8080294A63A400263BE5 /* RunnerTests */ = {
+			isa = PBXNativeTarget;
+			buildPhases = (
+				331C807F294A63A400263BE5 /* Resources */,
+			);
+			name = RunnerTests;
+		};
+		97C146ED1CF9000F007C117D /* Runner */ = {
+			isa = PBXNativeTarget;
+			buildPhases = (
+				000000000000000000000004 /* Resources */,
+			);
+			name = Runner;
+		};
+''';
+    const section = '/* Begin PBXResourcesBuildPhase section */';
+    const testPhase = '''
+		331C807F294A63A400263BE5 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			files = (
+			);
+		};
+''';
+    final testsFirst = _pbxProjFixture.replaceFirst(section, '$targets$section\n$testPhase');
+
+    test('follows Runner buildPhases even when RunnerTests resources come first', () {
+      final result = addLiquidGlassIconReference(testsFirst, 'AppIcon');
+      expect(result, contains(testPhase));
+      expect(result, contains('files = (\n\t\t\t\t${_buildFileId(result)} /* AppIcon.icon in Resources */,'));
+      expect(addLiquidGlassIconReference(result, 'AppIcon'), result);
+    });
+
+    test('moves an existing generated entry out of RunnerTests without duplicating it', () {
+      final correct = addLiquidGlassIconReference(testsFirst, 'AppIcon');
+      final entry = '\t\t\t\t${_buildFileId(correct)} /* AppIcon.icon in Resources */,\n';
+      final misplaced = correct.replaceFirst(entry, '').replaceFirst('files = (\n', 'files = (\n$entry');
+      expect(addLiquidGlassIconReference(misplaced, 'AppIcon'), correct);
+    });
+
+    test('leaves an ambiguous project unchanged and warns', () {
+      final ambiguous = testsFirst.replaceFirst(targets, '');
+      final warnings = <String>[];
+      expect(addLiquidGlassIconReference(ambiguous, 'AppIcon', onWarning: warnings.add), ambiguous);
+      expect(warnings.single, contains('Resources'));
+    });
+
     test('adds entries to the correct pbxproj sections', () {
       final result = addLiquidGlassIconReference(_pbxProjFixture, 'AppIcon');
       final refId = _fileRefId(result);

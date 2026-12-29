@@ -163,10 +163,10 @@ class MacOSIconGenerator extends IconGenerator {
       return;
     }
     final wholeFile = await pbxprojFile.readAsString();
-    final changedFile = ios.addLiquidGlassIconReference(wholeFile, iconName);
+    final changedFile = ios.addLiquidGlassIconReference(wholeFile, iconName, onWarning: context.logger.verbose);
     if (changedFile == wholeFile) {
       context.logger.verbose(
-        'Liquid glass .icon reference already exists in macOS project.pbxproj',
+        'No changes to Liquid Glass references in macOS project.pbxproj',
       );
       return;
     }
