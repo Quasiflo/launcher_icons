@@ -157,8 +157,8 @@
 *.la                lfs_maybe
 *.a                 lfs_maybe
 #* Text files where line endings should be preserved
-*.patch             -text
-*.diff              -text
+*.patch             -text -whitespace
+*.diff              -text -whitespace
 
 #! Database
 *.db                lfs_maybe

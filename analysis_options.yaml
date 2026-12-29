@@ -7,3 +7,4 @@ analyzer:
     # Standalone Flutter example apps with their own dependencies; never analyzed
     # as part of this Dart CLI package (see build.yaml, hk exclude).
     - example/**
+    - lib/src/third_party/**

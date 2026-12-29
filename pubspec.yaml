@@ -16,7 +16,9 @@ dependencies:
   json_annotation: ^4.9.0
   meta: ^1.9.0
   path: ^1.9.0
-  pure_svg: ^0.2.0
+  path_parsing: ^1.0.0
+  pure_ui: ^0.1.7
+  xml: ">=6.3.0 <8.0.0"
   yaml: ^3.1.2
 
 environment:

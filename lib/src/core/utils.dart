@@ -6,9 +6,9 @@ import 'package:image/image.dart';
 import 'package:launcher_icons/src/core/custom_exceptions.dart';
 import 'package:launcher_icons/src/core/icon_generator.dart' show IconGeneratorContext;
 import 'package:launcher_icons/src/core/logger.dart';
+import 'package:launcher_icons/src/third_party/pure_svg/svg.dart' as pure_svg;
 import 'package:meta/meta.dart';
 import 'package:path/path.dart' as path;
-import 'package:pure_svg/svg.dart' as pure_svg;
 
 /// Note: Do not change interpolation unless you end up with better results: cubic interpolation produced worse results in past experiments.
 Image createResizedImage(final int iconSize, final Image image) {

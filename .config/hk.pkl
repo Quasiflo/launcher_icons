@@ -19,7 +19,7 @@ steps =
     }
   })
 
-exclude = List("example/**")
+exclude = List("example/**", "lib/src/third_party/**")
 
 skip_steps =
   List(
