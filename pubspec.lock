@@ -173,10 +173,10 @@ packages:
     dependency: "direct dev"
     description:
       name: dependency_sorter
-      sha256: da1303b402383f2b7cbfd3f0b8c18d4422acc604389afc2746f600221e8c591a
+      sha256: "04019cb92b6ea2f34a1ea2603524fad4dd56cc823da0e7c692f450317aa31e02"
       url: "https://pub.dev"
     source: hosted
-    version: "0.2.0"
+    version: "0.3.0"
   ffi:
     dependency: transitive
     description:
