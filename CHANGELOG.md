@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.16.1](https://github.com/Quasiflo/launcher_icons/compare/v0.16.0...v0.16.1) (2026-12-29)
+
+
+### Bug Fixes
+
+* **apple:** attach Liquid Glass icons to the app Resources phase ([1b178b8](https://github.com/Quasiflo/launcher_icons/commit/1b178b89cb68ebba6bf447b00daca2a1d1080814)), refs [#90](https://github.com/Quasiflo/launcher_icons/issues/90)
+* **apple:** convert sRGB Liquid Glass fills to Display P3 ([1962f1d](https://github.com/Quasiflo/launcher_icons/commit/1962f1d820232f63df76efaa973602682d61eeb8)), refs [#91](https://github.com/Quasiflo/launcher_icons/issues/91)
+* **deps:** support XML 6 and 7 for SVG rendering ([72b93ef](https://github.com/Quasiflo/launcher_icons/commit/72b93ef9c689a436208c5569d1f68466ecf65bed)), refs [#117](https://github.com/Quasiflo/launcher_icons/issues/117)
+* **deps:** update dependency cupertino_icons to v2 ([#49](https://github.com/Quasiflo/launcher_icons/issues/49)) ([13a5dca](https://github.com/Quasiflo/launcher_icons/commit/13a5dcabd499c5e37826690aea34c24c183aae17))
+* **ios:** omit scale from single-size app icon ([#175](https://github.com/Quasiflo/launcher_icons/issues/175)) ([2f0d554](https://github.com/Quasiflo/launcher_icons/commit/2f0d554d0b89ed15ee5e7ad9efd01c82d9aafd65)), refs [#174](https://github.com/Quasiflo/launcher_icons/issues/174)
+* non-idepotent colors.xml editing ([e957347](https://github.com/Quasiflo/launcher_icons/commit/e95734758ef8cfa4c7e99895c634dd39d24585c4)), refs [#92](https://github.com/Quasiflo/launcher_icons/issues/92)
+
 ## [0.16.0](https://github.com/Quasiflo/launcher_icons/compare/launcher_icons-v0.15.0...v0.16.0) (2026-10-04)
 
 
