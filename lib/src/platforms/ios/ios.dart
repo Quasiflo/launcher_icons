@@ -1092,7 +1092,7 @@ class ContentsImageObject {
     required this.size,
     required this.idiom,
     required this.filename,
-    required this.scale,
+    this.scale,
     this.platform,
     this.appearances,
   });
@@ -1106,8 +1106,8 @@ class ContentsImageObject {
   /// PNG file name.
   final String filename;
 
-  /// Display scale (e.g. `2x`).
-  final String scale;
+  /// Display scale (e.g. `2x`), omitted for Xcode's single-size icon format.
+  final String? scale;
 
   /// Platform scope (e.g. `ios`), omitted when null.
   final String? platform;
@@ -1120,7 +1120,7 @@ class ContentsImageObject {
         'size': size,
         'idiom': idiom,
         'filename': filename,
-        'scale': scale,
+        if (scale != null) 'scale': scale,
         if (platform != null) 'platform': platform,
         if (appearances != null) 'appearances': appearances!.map((final e) => e.toJson()).toList(),
       };
@@ -1145,13 +1145,16 @@ class ContentsInfoObject {
 }
 
 /// Create a single-entry image list for `ios.single_size` mode.
+///
+/// Xcode's single-size format omits `scale`. Including `"scale": "1x"` makes
+/// `actool` treat the entry as a fixed-scale icon, so it does not emit the
+/// standalone AppIcon PNGs or `CFBundleIconFiles`.
 List<Map<String, dynamic>> createSingleSizeImageList(final String fileNamePrefix) => <Map<String, dynamic>>[
       ContentsImageObject(
         size: '1024x1024',
         idiom: 'universal',
         filename: '$fileNamePrefix-1024x1024@1x.png',
         platform: 'ios',
-        scale: '1x',
       ).toJson(),
     ];
 

@@ -78,6 +78,7 @@ void main() {
         File(path.join(catalog.path, 'Contents.json')).readAsStringSync(),
       ) as Map<String, dynamic>;
       expect(contents['images'] as List, hasLength(1));
+      expect((contents['images'] as List).single, isNot(contains('scale')));
     });
   });
 }
