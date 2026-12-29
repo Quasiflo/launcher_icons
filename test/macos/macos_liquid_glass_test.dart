@@ -170,7 +170,7 @@ void main() {
       expect(
         iconJson['fill'],
         <String, dynamic>{
-          'solid': 'display-p3:1.00000,0.00000,0.00000,1.00000',
+          'solid': 'display-p3:0.91749,0.20029,0.13856,1.00000',
         },
       );
       expect(
@@ -322,8 +322,8 @@ void main() {
         iconJson['fill'],
         <String, dynamic>{
           'linear-gradient': [
-            'display-p3:1.00000,0.00000,0.00000,1.00000',
-            'display-p3:0.00000,0.00000,1.00000,1.00000',
+            'display-p3:0.91749,0.20029,0.13856,1.00000',
+            'display-p3:0.00000,0.00000,0.95959,1.00000',
           ],
         },
       );
@@ -624,7 +624,7 @@ void main() {
         expect(
           iconJson['fill'],
           <String, dynamic>{
-            'solid': 'display-p3:1.00000,0.00000,0.00000,1.00000',
+            'solid': 'display-p3:0.91749,0.20029,0.13856,1.00000',
           },
         );
         expect(

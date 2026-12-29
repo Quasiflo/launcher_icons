@@ -96,7 +96,7 @@ void main() {
       final glyph = layers.single as Map<String, dynamic>;
       expect(
         glyph['fill'],
-        equals({'solid': 'display-p3:1.00000,0.00000,0.00000,1.00000'}),
+        equals({'solid': 'display-p3:0.91749,0.20029,0.13856,1.00000'}),
       );
       expect(glyph.containsKey('fill-specializations'), isFalse);
     });
@@ -120,15 +120,15 @@ void main() {
         glyph['fill-specializations'],
         equals([
           {
-            'value': {'solid': 'display-p3:1.00000,0.00000,0.00000,1.00000'},
+            'value': {'solid': 'display-p3:0.91749,0.20029,0.13856,1.00000'},
           },
           {
             'appearance': 'dark',
-            'value': {'solid': 'display-p3:0.00000,1.00000,0.00000,1.00000'},
+            'value': {'solid': 'display-p3:0.45840,0.98526,0.29829,1.00000'},
           },
           {
             'appearance': 'tinted',
-            'value': {'solid': 'display-p3:0.00000,0.00000,1.00000,1.00000'},
+            'value': {'solid': 'display-p3:0.00000,0.00000,0.95959,1.00000'},
           },
         ]),
       );

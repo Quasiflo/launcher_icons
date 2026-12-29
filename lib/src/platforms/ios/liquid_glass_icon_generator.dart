@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:math' as math;
 
 import 'package:launcher_icons/src/config/config.dart';
 import 'package:launcher_icons/src/config/ios_config.dart';
@@ -578,12 +579,26 @@ Map<String, dynamic> _buildLayer(
   return doc;
 }
 
-/// Convert hex color to Display P3 format (as used by Apple Icon Composer)
+/// Convert an sRGB hex color to Icon Composer's Display P3 format.
 @visibleForTesting
 String convertHexToDisplayP3(final String hexColor) {
   final (:r, :g, :b) = parseHexColor(hexColor);
 
-  return 'display-p3:${(r / 255).toStringAsFixed(5)},'
-      '${(g / 255).toStringAsFixed(5)},'
-      '${(b / 255).toStringAsFixed(5)},1.00000';
+  // Both spaces use D65 and the sRGB transfer function. Convert primaries
+  // in linear light using the product of the sRGB -> XYZ -> P3 matrices.
+  // https://www.w3.org/TR/css-color-4/#color-conversion-code
+  double linear(final int byte) {
+    final v = byte / 255;
+    return v <= 0.04045 ? v / 12.92 : math.pow((v + 0.055) / 1.055, 2.4).toDouble();
+  }
+
+  String encode(final double v) => (v <= 0.0031308 ? 12.92 * v : 1.055 * math.pow(v, 1 / 2.4) - 0.055).toStringAsFixed(5);
+
+  final red = linear(r);
+  final green = linear(g);
+  final blue = linear(b);
+  final p3Red = 0.8224619687 * red + 0.1775380313 * green;
+  final p3Green = 0.0331941989 * red + 0.9668058011 * green;
+  final p3Blue = 0.0170826307 * red + 0.0723974407 * green + 0.9105199286 * blue;
+  return 'display-p3:${encode(p3Red)},${encode(p3Green)},${encode(p3Blue)},1.00000';
 }

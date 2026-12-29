@@ -122,10 +122,15 @@ void main() {
   });
 
   group('convertHexToDisplayP3', () {
+    test('converts the reported sRGB background and near-black channels', () {
+      expect(convertHexToDisplayP3('#174EA6'), 'display-p3:0.15415,0.30141,0.62853,1.00000');
+      expect(convertHexToDisplayP3('#01080B'), 'display-p3:0.00880,0.03046,0.04167,1.00000');
+    });
+
     test('converts hex colors to display-p3 format', () {
       expect(
         convertHexToDisplayP3('#FF0000'),
-        'display-p3:1.00000,0.00000,0.00000,1.00000',
+        'display-p3:0.91749,0.20029,0.13856,1.00000',
       );
       expect(
         convertHexToDisplayP3('#ffffff'),
@@ -137,11 +142,11 @@ void main() {
       );
       expect(
         convertHexToDisplayP3('#123456'),
-        'display-p3:0.07059,0.20392,0.33725,1.00000',
+        'display-p3:0.10656,0.20095,0.32699,1.00000',
       );
       expect(
         convertHexToDisplayP3('FF0000'),
-        'display-p3:1.00000,0.00000,0.00000,1.00000',
+        'display-p3:0.91749,0.20029,0.13856,1.00000',
       );
     });
 
@@ -355,8 +360,8 @@ void main() {
         generateIconConfig(config)['fill'],
         <String, dynamic>{
           'linear-gradient': [
-            'display-p3:1.00000,0.00000,0.00000,1.00000',
-            'display-p3:0.00000,0.00000,1.00000,1.00000',
+            'display-p3:0.91749,0.20029,0.13856,1.00000',
+            'display-p3:0.00000,0.00000,0.95959,1.00000',
           ],
         },
       );
@@ -610,7 +615,7 @@ void main() {
         expect(
           iconJson['fill'],
           <String, dynamic>{
-            'solid': 'display-p3:1.00000,0.00000,0.00000,1.00000',
+            'solid': 'display-p3:0.91749,0.20029,0.13856,1.00000',
           },
         );
         expect(
